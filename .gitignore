@@ -2,4 +2,10 @@ node_modules
 .next
 out
 .env*
+!.env.example
 .DS_Store
+
+tsconfig.tsbuildinfo
+
+.env.local
+.env.production.local
