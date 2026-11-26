@@ -189,3 +189,4 @@ The source was syntax-parsed, but a complete `npm install`, `npm run typecheck` 
 ## Free-tier note
 
 The project is designed to start on free tiers, but third-party free plans have quotas and can change. A $0 setup does not mean unlimited traffic, email delivery, storage, database capacity, backups or support. Check current provider terms and plan for backups before relying on the platform operationally.
+Deployment configuration updated.
