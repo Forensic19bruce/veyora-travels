@@ -219,7 +219,8 @@ export function AdminDashboard() {
   if (!allowed) return <div className="notice-box"><b>Access restricted</b><p>{error || 'Please sign in with an administrator account.'}</p><Link href="/dashboard/">Return to customer portal</Link></div>;
 
   return <>
-    <div className="dashboard-top"><div><span className="eyebrow">CONTROL CENTRE</span><h2>Administrator dashboard</h2><p>Review customer applications and maintain opportunity information.</p></div></div>
+    <div className="dashboard-top"><div><span className="eyebrow">CONTROL CENTRE</span><h2>Administrator dashboard</h2><p>Review customer applications and maintain opportunity information.</p></div><button className="button button-outline" onClick={()=>{setError('');refresh();}}>Refresh records ↻</button></div>
+    <div className="admin-stats"><div><span>Opportunities</span><b>{rows.length}</b></div><div><span>Applications</span><b>{applications.length}</b></div><div><span>Customer documents</span><b>{documents.length}</b></div><div><span>Enquiries</span><b>{messages.length}</b></div></div>
     <div className="dashboard-card admin-create"><h3>Add an opportunity</h3><p className="muted">Only enter a listing after checking the original provider and source. Draft is the safest starting status.</p>
       <form className="admin-form" onSubmit={addOpportunity}>
         <label>Opportunity title<input name="title" required maxLength={180} /></label>

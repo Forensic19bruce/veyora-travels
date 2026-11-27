@@ -10,9 +10,9 @@ This package consolidates the public website, account flows, customer portal, op
 
 ## Read this before using it
 
-The Supabase project, database tables, RLS policies, private storage bucket and `public-contact` Edge Function have been created/deployed. The website is still **not ready for public customer data**: Auth redirect/email settings and Cloudflare Turnstile keys/secrets still require owner configuration, and the full app build could not be run in this environment because npm registry DNS was unavailable. No production deployment has been made.
+The Supabase project, database tables, RLS policies, private storage bucket and `public-contact` Edge Function have been created/deployed. The public website has since been deployed successfully to Cloudflare Pages at https://veyora-travels.pages.dev. This package is a consolidated development handoff for the next release. It is **not yet cleared for real customer documents or paid services**: Auth redirect/email settings, the Turnstile keys/secrets, real-account tests and a complete production build must be verified before launch.
 
-The app is intentionally a Next.js static export (`out/`) so it can be hosted by Cloudflare Pages. Authentication and data operations run from the browser through the Supabase publishable key and are protected by Postgres Row Level Security (RLS). **Never put a Supabase `service_role` key or secret key in this project, in GitHub, or in any `NEXT_PUBLIC_` variable.**
+The app is intentionally a Next.js static export (`out/`) so it can be hosted by Cloudflare Pages. The TypeScript configuration excludes the Deno-based Supabase Edge Function directory from the Next.js browser-app typecheck; Edge Functions must be validated/deployed separately with the Supabase tooling. Authentication and data operations run from the browser through the Supabase publishable key and are protected by Postgres Row Level Security (RLS). **Never put a Supabase `service_role` key or secret key in this project, in GitHub, or in any `NEXT_PUBLIC_` variable.**
 
 ## Included features
 
@@ -139,7 +139,11 @@ The existing Cloudflare Pages project can be updated from GitHub when you decide
 
 The initial schema has already been applied to the dedicated Veyora Supabase project and verified. `supabase/schema.sql` remains an initial setup script, not a repeatable migration. Do not run it again against the live project. If it reports that a policy or object already exists, stop rather than repeatedly rerunning the full file; inspect the project state first. The application submission policy also rejects expired opportunities and opportunities whose stated deadline has passed.
 
-## 7. Pre-launch checks still required
+## 7. Release validation checklist
+
+The Next.js build must pass on Cloudflare before treating this package as a release. The local preparation environment could not complete `npm install` because package-registry access timed out, so a successful local typecheck/build is not claimed. The last known Cloudflare deployment succeeded on commit `a8877fc` (48 seconds).
+
+## 8. Pre-launch checks still required
 
 Before using this for real customers, test all of the following:
 
@@ -189,4 +193,3 @@ The source was syntax-parsed, but a complete `npm install`, `npm run typecheck` 
 ## Free-tier note
 
 The project is designed to start on free tiers, but third-party free plans have quotas and can change. A $0 setup does not mean unlimited traffic, email delivery, storage, database capacity, backups or support. Check current provider terms and plan for backups before relying on the platform operationally.
-VEYORA deployment trigger test - November 2026
