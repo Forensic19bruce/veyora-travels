@@ -1,0 +1,1 @@
+import type {Metadata} from 'next';import {CustomerDashboard} from '@/components/Dashboard';export const metadata:Metadata={title:'Customer portal'};export default function Page(){return <section className="section dashboard-section"><div className="container"><CustomerDashboard/></div></section>}

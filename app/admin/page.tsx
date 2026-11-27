@@ -1,0 +1,1 @@
+import type {Metadata} from 'next';import {AdminDashboard} from '@/components/Dashboard';export const metadata:Metadata={title:'Administrator'};export default function Page(){return <section className="section dashboard-section"><div className="container"><AdminDashboard/></div></section>}
