@@ -254,7 +254,7 @@ export function AdminDashboard() {
         <label>Opportunity title<input name="title" required maxLength={180} /></label>
         <label>Employer / institution / provider<input name="provider" required maxLength={180} /></label>
         <label>Country<input name="country" required maxLength={100} /></label>
-        <label>Category<select name="category">{['employment','study','scholarship','training','internship','fellowship','exchange','tourism','volunteer','conference','other'].map(c=><option key={c} value={c}>{c.replaceAll('_',' ')}</option>)}</select></label>
+        <label>Category<select name="category">{['employment','study','scholarship','training','internship','fellowship','exchange','tourism','volunteer','conference','travel_grant','graduate_programme','short_course','work_exchange','au_pair','other'].map(c=><option key={c} value={c}>{c.replaceAll('_',' ')}</option>)}</select></label>
         <label>Official source URL<input name="source_url" type="url" required placeholder="https://official-provider.example" /></label>
         <label>Full description<textarea name="description" rows={4} maxLength={12000}/></label>
         <label>Eligibility<textarea name="eligibility" rows={3} maxLength={6000}/></label>

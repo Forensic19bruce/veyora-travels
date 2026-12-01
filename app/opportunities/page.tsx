@@ -6,7 +6,7 @@ import {getSupabase,isSupabaseConfigured} from '@/lib/supabase';
 import ApplyButton from '@/components/ApplyButton';
 
 type Opportunity = {id:string;title:string;provider:string;country:string;category:string;summary:string;description?:string|null;eligibility?:string|null;qualifications?:string|null;benefits?:string|null;funding_details?:string|null;required_documents?:string[]|null;application_instructions?:string|null;deadline:string|null;verification_status:string;source_url:string|null;last_checked_at:string|null;review_fee_amount?:number|null;review_fee_currency?:string|null;featured?:boolean};
-const categories = ['employment','study','scholarship','training','internship','fellowship','exchange','tourism','volunteer','conference','other'];
+const categories = ['employment','study','scholarship','training','internship','fellowship','exchange','tourism','volunteer','conference','travel_grant','graduate_programme','short_course','work_exchange','au_pair','other'];
 const label = (v:string) => v.replaceAll('_',' ').replace(/^\w/,c=>c.toUpperCase());
 export default function Page(){
  const [items,setItems]=useState<Opportunity[]>([]),[loading,setLoading]=useState(true),[loadError,setLoadError]=useState(''),[filter,setFilter]=useState('all'),[country,setCountry]=useState('all'),[search,setSearch]=useState('');
