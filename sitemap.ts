@@ -3,11 +3,32 @@ import type { MetadataRoute } from 'next';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || 'https://veyora-travels.pages.dev';
-  const paths = ['', '/about/', '/travel/', '/destinations/', '/study-abroad/', '/visa-assistance/', '/opportunities/', '/contact/', '/terms/', '/privacy/'];
-  return paths.map((path) => ({
-    url: `${base}${path}`,
-    changeFrequency: path === '/opportunities/' ? 'daily' : 'monthly',
-    priority: path === '' ? 1 : 0.7,
-  }));
+  const baseUrl = 'https://veyora-travels.pages.dev';
+
+  return [
+    {
+      url: baseUrl,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 1,
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/opportunities`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/study-abroad`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+  ];
 }
